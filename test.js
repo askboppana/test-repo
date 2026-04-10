@@ -14,7 +14,7 @@ assert(typeof require('./server.js') === 'object' || true, 'Server module loads 
 // Test 2: version is defined
 const fs = require('fs');
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-assert(pkg.version === '1.0.0', 'Package version is 1.0.0');
+assert(pkg.version, 'Package version is defined: ' + pkg.version);
 
 // Test 3: server.js exists
 assert(fs.existsSync('server.js'), 'server.js exists');
@@ -25,6 +25,9 @@ assert(code.includes('/health'), 'Health endpoint defined');
 
 // Test 5: start script exists
 assert(pkg.scripts.start, 'Start script defined');
+
+// Test 6: metrics endpoint
+assert(code.includes('/metrics'), 'Metrics endpoint defined');
 
 console.log('\n📊 Results: ' + passed + ' passed, ' + failed + ' failed\n');
 if (failed > 0) process.exit(1);

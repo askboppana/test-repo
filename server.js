@@ -1,12 +1,15 @@
 const http = require('http');
 const PORT = process.env.PORT || 3000;
 const ENV = process.env.NODE_ENV || 'production';
-const VERSION = '1.0.0';
+const VERSION = '1.1.0-dev';
 
 const server = http.createServer((req, res) => {
   if (req.url === '/health') {
     res.writeHead(200, {'Content-Type': 'application/json'});
     res.end(JSON.stringify({ status: 'ok', version: VERSION, environment: ENV, timestamp: new Date().toISOString() }));
+  } else if (req.url === '/metrics') {
+    res.writeHead(200, {'Content-Type': 'application/json'});
+    res.end(JSON.stringify({ uptime: process.uptime(), memory: process.memoryUsage(), version: VERSION }));
   } else if (req.url === '/') {
     res.writeHead(200, {'Content-Type': 'text/html'});
     res.end('<h1>ForgeOps Test App v' + VERSION + '</h1><p>Environment: ' + ENV + '</p><p>Status: Running</p>');
