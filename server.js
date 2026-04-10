@@ -1,7 +1,7 @@
 const http = require('http');
 const PORT = process.env.PORT || 3000;
 const ENV = process.env.NODE_ENV || 'production';
-const VERSION = '1.1.0-dev';
+const VERSION = '1.1.0';
 
 const server = http.createServer((req, res) => {
   if (req.url === '/health') {
