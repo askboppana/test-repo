@@ -1,0 +1,10 @@
+{
+  "name": "forgeops-test-app",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.js",
+    "lint": "echo 'Lint passed'",
+    "build": "echo 'Build completed' && mkdir -p dist && cp server.js dist/"
+  }
+}
